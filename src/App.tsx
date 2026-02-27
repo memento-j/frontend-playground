@@ -6,7 +6,7 @@ export default function App() {
 
   const handleChange = (index: number, value: string) => {
     // Only allow digits
-    if (value && !/^\d$/.test(value)) return;
+    if (!/^\d$/.test(value)) return;
 
     const newOtp = [...otp];
     newOtp[index] = value;
@@ -67,24 +67,16 @@ export default function App() {
     if (otpValue.length === 6) {
       console.log('OTP Submitted:', otpValue);
       // Handle OTP submission here
-      alert(`OTP Submitted: ${otpValue}`);
     } else {
-      alert('Please enter all 6 digits');
+      // display error message saying not enough numbers
     }
-  };
-
-  const handleResend = () => {
-    console.log('Resending OTP...');
-    // Handle OTP resend here
-    setOtp(Array(6).fill(''));
-    inputRefs.current[0]?.focus();
   };
 
   return (
     <div className="min-h-screen bg-linear-to-br from-blue-50 to-indigo-100 flex items-center justify-center p-4">
       <div className="bg-white rounded-2xl shadow-xl p-8 w-full max-w-md">
         <div className="text-center mb-8">
-          <div className="inline-flex items-center justify-center w-16 h-16 bg-indigo-100 rounded-full mb-4">
+          <div className="inline-flex items-center justify-center w-12 h-12 bg-indigo-100 rounded-full mb-4">
             <svg
               className="w-8 h-8 text-indigo-600"
               fill="none"
@@ -123,7 +115,7 @@ export default function App() {
               }
               onKeyDown={(e) => handleKeyDown(index, e)}
               onPaste={handlePaste}
-              className="w-12 h-14 text-center text-2xl font-semibold border-2 border-gray-300 rounded-lg focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 focus:outline-none transition-all"
+              className="w-10 h-12 text-center text-2xl font-semibold border-2 border-gray-300 rounded-lg focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 focus:outline-none transition-all"
               autoFocus={index === 0}
             />
           ))}
@@ -135,16 +127,6 @@ export default function App() {
         >
           Verify Code
         </button>
-
-        <div className="text-center">
-          <p className="text-gray-600 text-sm mb-2">Didn't receive the code?</p>
-          <button
-            onClick={handleResend}
-            className="text-indigo-600 font-semibold text-sm hover:text-indigo-700 transition-colors"
-          >
-            Resend Code
-          </button>
-        </div>
       </div>
     </div>
   );
